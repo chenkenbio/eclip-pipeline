@@ -1,0 +1,51 @@
+outdir: output/example_seclip
+library_mode: single
+genome_star_dir: ~/db/GRCh38-gencode.STAR_overhang100
+rrna_star_dir: references/rRNA_STAR
+chrom_sizes: ~/db/gencode/GRCh38/GRCh38.primary_assembly.genome.fa.chromsize
+
+# Optional skipper peak calling
+gff_file: ~/db/gencode/annotations/GRCh38/gencode.v38.annotation.gff3.gz
+gff_source: gencode
+genome_fa: ~/db/gencode/GRCh38/GRCh38.primary_assembly.genome.fa
+gini_cutoff: 0.9
+overdispersion_mode: input
+
+# Optional MACS3 genome size
+macs3_genome_size: hs
+
+data:
+  path: /path/to/fastqs
+  samples:
+    CELL_RBP_IP_rep1:
+      R1: sample_ip_rep1.fastq.gz
+      R2: ""
+      cell: CELL
+      rbp: RBP
+      rep: "1"
+      treatment: none
+      group: IP
+    CELL_RBP_IP_rep2:
+      R1: sample_ip_rep2.fastq.gz
+      R2: ""
+      cell: CELL
+      rbp: RBP
+      rep: "2"
+      treatment: none
+      group: IP
+    CELL_RBP_input_rep1:
+      R1: sample_input_rep1.fastq.gz
+      R2: ""
+      cell: CELL
+      rbp: RBP
+      rep: "1"
+      treatment: none
+      group: input
+    CELL_RBP_input_rep2:
+      R1: sample_input_rep2.fastq.gz
+      R2: ""
+      cell: CELL
+      rbp: RBP
+      rep: "2"
+      treatment: none
+      group: input

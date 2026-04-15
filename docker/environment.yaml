@@ -1,0 +1,33 @@
+name: eclip
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.11
+  - snakemake-minimal>=8.0
+  - star=2.7.10b
+  - samtools>=1.17
+  - cutadapt>=4.0
+  - umi_tools>=1.1.0
+  - bedtools>=2.30
+  - fastq-tools
+  - ucsc-bedgraphtobigwig
+  - pyyaml
+  - macs3>=3.0
+  - pip
+  # R dependencies for skipper peak calling
+  - r-base>=4.1
+  - r-vgam
+  - r-tidyverse
+  - r-data.table
+  - bioconductor-rtracklayer
+  - bioconductor-genomicranges
+  - r-readr
+  - r-stringr
+  - r-cowplot
+  - r-desctools
+  - r-ggdendro
+  - r-ggrepel
+  - r-ggupset
+  - r-rtsne
+  - r-viridis

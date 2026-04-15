@@ -1,0 +1,17 @@
+# Runtime and workflow state
+.snakemake/
+output/
+logs/
+*.log
+
+# Downloaded data and large local artifacts
+data/
+eclip-pipeline.sif
+
+# Reference build artifacts
+references/rRNA_STAR/
+
+# Misc local state
+AGENTS_LOG/
+__pycache__/
+*.pyc

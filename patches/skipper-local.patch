@@ -1,0 +1,42 @@
+diff --git a/tools/fit_input_betabinom.R b/tools/fit_input_betabinom.R
+index 493eae7..7d87ba6 100644
+--- a/tools/fit_input_betabinom.R
++++ b/tools/fit_input_betabinom.R
+@@ -41,11 +41,22 @@ input_betabinom_fit_data = lapply(other_input_replicates, function(other_input_r
+       inner_join(input_gc_data)
+     
+     # Fit beta-binomial regression model with GC-bias covariate.
+-    betabinom_fit = VGAM::vglm(
+-      cbind(processed_input_data[[given_input_replicate]], processed_input_data[[other_input_replicate]]) ~ processed_input_data$given_input_fraction,
+-      VGAM::betabinomial, trace = TRUE
++    betabinom_fit = tryCatch(
++      VGAM::vglm(
++        cbind(processed_input_data[[given_input_replicate]], processed_input_data[[other_input_replicate]]) ~ processed_input_data$given_input_fraction,
++        VGAM::betabinomial, trace = TRUE
++      ),
++      error = function(e) {
++        message("Warning: full model failed (", e$message, "), fitting intercept-only model")
++        VGAM::vglm(
++          cbind(processed_input_data[[given_input_replicate]], processed_input_data[[other_input_replicate]]) ~ 1,
++          VGAM::betabinomial, trace = TRUE
++        )
++      }
+     )
+     betabinom_coefs = betabinom_fit %>% (VGAM::Coef)
++    # Ensure 3 coefficients (mu, rho, gc_bias_term); pad with 0 if intercept-only
++    if (length(betabinom_coefs) == 2) betabinom_coefs = c(betabinom_coefs, 0)
+     
+     # Global fraction across all sites (used for baseline comparisons).
+     global_given_input_fraction = sum(input_gc_data[[given_input_replicate]]) / 
+diff --git a/tools/reproducible_windows_filtration.R b/tools/reproducible_windows_filtration.R
+index 18e7f58..0cddf9e 100644
+--- a/tools/reproducible_windows_filtration.R
++++ b/tools/reproducible_windows_filtration.R
+@@ -7,6 +7,7 @@ library(data.table)
+ # Create output directories for figures and data.
+ dir.create("output/figures/reproducible_enriched_windows/", showWarnings = FALSE, recursive = TRUE)
+ dir.create("output/reproducible_enriched_windows/", showWarnings = FALSE, recursive = TRUE)
++dir.create("output/secondary_results/filtered_out_windows/", showWarnings = FALSE, recursive = TRUE)
+ 
+ # Define the path and condition names for the data. 
+ args = commandArgs(trailingOnly=TRUE)

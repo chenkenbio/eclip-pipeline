@@ -1,0 +1,3 @@
+[submodule "tools/skipper"]
+	path = tools/skipper
+	url = https://github.com/YeoLab/skipper.git
